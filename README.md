@@ -10,22 +10,22 @@ This macro has been tested in Fiji (ImageJ version 1.54p). Compatibility with ot
 
 **Imaging equipment:** The workflow has been tested on fluorescence images acquired using the following microscopy systems:
 
-- Zeiss Axio Imager equipped with ApoTome 2
+- Zeiss Axio Imager with ApoTome 2
 - Andor Dragonfly spinning disk confocal microscope
-- Zeiss LSM 880 equipped with Airyscan
+- Zeiss LSM 880 with Airyscan
 
 **Objectives:** 40×, 63× and 100× objectives with a numerical aperture > 1.2.
 
 **Input file requirements:**
 
 - TIFF images (.tif).
-- Multichannel 2D images or maximum intensity projections (MIPs) of z-stacks.
+- Fluorescence 2D images or maximum intensity projections (MIPs) of z-stacks.
 - At least one membrane-labelled channel for RF segmentation.
 - The workflow has been optimised for WGA-labelled images.
 
 ## Sample data and output
 
-Zenodo link **(placeholder)**
+[Zenodo link](https://zenodo.org/uploads/24737105) (doi:10.5281/zenodo.24737105)
 
 ## Workflow and processing steps
 
@@ -42,9 +42,7 @@ The workflow consists of the following sequential steps:
 
 ## Key parameters
 
-## Optimised for wheat-germ agglutinin (WGA) staining
-
-**Line numbers are unverified. Check them against the final version of the macro.**
+**Optimised for wheat-germ agglutinin (WGA) staining**
 
 | **Processing step** | **Parameter** | **Setting** | **Line#** |
 | --- | --- | --- | --- |
