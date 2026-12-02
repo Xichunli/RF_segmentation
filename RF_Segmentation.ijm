@@ -58,8 +58,11 @@ print("\\Clear");
 runID = d2s(getTime(), 0);
 dir_i = getDirectory("Choose input directory");
 dir_o = getDirectory("Choose output directory");
-newFolder = dir_o + "/" + "Output/" + "Run_" + runID + "/";
+newFolder = dir_o + "Output_" + "Run_" + runID + "/";
 File.makeDirectory(newFolder);
+
+print("Input:" + dir_i);
+print("Output:" + newFolder);
 
 
 ext = ".tif";
@@ -76,12 +79,19 @@ print("File type:" + ext,
 
 
 list = getFileList(dir_i);
-for (i=0; i<list.length; i++){
+for (i=0; i <list.length; i++){
+	if (File.isDirectory(dir_i + list[i]))
+        continue;
+
+    if (!endsWith(list[i], ext))
+        continue;
+    if (endsWith(list[i], ext)){
+		open(dir_i + list[i]);;
+	} 
+	
 	run("Select None");
 	roiManager("Reset");
-	if (endsWith(list[i], ext)){
-		open(dir_i + list[i]);;
-	}
+	
 print(i+1 + "/" + list.length);
 
 windowtitle = getTitle();
@@ -192,18 +202,25 @@ updateResults();
 
 // ** Save mask files and Results **
 selectWindow(windowtitle);
-n = nImages;
-for (j = 1; j <= n; j++) {
+close();
+
+while (nImages > 0) {
+    
     selectImage(1);
-    title = getTitle();
-    savePath = newFolder + title;
-    if (!endsWith(savePath, ".tif")) {
-        savePath = savePath + ".tif";
-    }
-    saveAs("Tiff", savePath);
-    run("Close");
+
+	title = getTitle();
+    fileName = File.getNameWithoutExtension(title);
+    savePath = newFolder + base + '/';
+    File.makeDirectory(savePath);
+
+    //print("Saving: " + savePath);
+    saveAs("Tiff", savePath + fileName + ".tif");
+    close();
 }
 
-roiManager("Save", newFolder + "_ROIs.zip");
+// Save ROIs
+roiManager("Save", savePath + fileName + "_ROIs.zip");
 
 }
+
+waitForUser("RF Segmentation: batch processing completed.");
