@@ -40,7 +40,7 @@
 /*
  * ========================================
  * Input image requirements:
- * - Image type: 3-channel composite image (2D, non-Z-stack).
+ * - Image type: 3-channel composite image (2D or MIP from 3D images, non-Z-stack).
  * - Channel 1 (Ch1): WGA membrane staining for RF segmentation.
  * 
  * ** Parameters **
@@ -55,10 +55,10 @@ roiManager("Reset");
 print("\\Clear");
 
 //** Set up **
-
+runID = d2s(getTime(), 0);
 dir_i = getDirectory("Choose input directory");
 dir_o = getDirectory("Choose output directory");
-newFolder = dir_o + "/";
+newFolder = dir_o + "/" + "Output/" + "Run_" + runID + "/";
 File.makeDirectory(newFolder);
 
 
@@ -193,7 +193,7 @@ updateResults();
 // ** Save mask files and Results **
 selectWindow(windowtitle);
 n = nImages;
-for (i = 1; i <= n; i++) {
+for (j = 1; j <= n; j++) {
     selectImage(1);
     title = getTitle();
     savePath = newFolder + title;
@@ -207,5 +207,3 @@ for (i = 1; i <= n; i++) {
 roiManager("Save", newFolder + "_ROIs.zip");
 
 }
-
-
